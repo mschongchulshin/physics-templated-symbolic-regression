@@ -134,7 +134,8 @@ exact replay, at a large cost in wall time.
 
 | File | What it holds |
 |---|---|
-| `data/CoCrCuFeNi_684.csv` | the corpus as the scripts read it. Supplementary Data 1 is the 228 compositions that were trained on; this adds the four held out for verification |
+| `data/CoCrCuFeNi_684.csv` | the 684-point training corpus (228 compositions × 3 temperatures) as the scripts read it, as in Supplementary Data 1 |
+| `data/CoCrCuFeNi_verification_12.csv` | the 12 verification points of the four design compositions, not used for training |
 | `data/features_13.csv` | the thirteen model inputs, per sample |
 | `data/features_93_library.csv` | the feature library before VIF reduction, per sample. Source Data holds its correlation matrix, not the values |
 | `data/features_vif50.csv` | what survived VIF < 50, per sample, before the two removed on physical grounds |
