@@ -108,12 +108,12 @@ def get_stage2_features(template, g_pred=None):
     elif template == "entropy_weighted":
         return pd.DataFrame({"S_mix": S_mix, "inv_T": inv_T})
     elif template == "free_2stage":
-        return pd.concat([Xc.reset_index(drop=True), feat.reset_index(drop=True),
+        return pd.concat([Xc.reset_index(drop=True), feat.drop(columns=["T"]).reset_index(drop=True),
                           pd.DataFrame({"T": T_all, "g": g_pred})], axis=1)
     elif template == "6feat_control":
         return pd.concat([Xc.reset_index(drop=True), pd.DataFrame({"T": T_all})], axis=1)
     else:
-        return pd.concat([Xc.reset_index(drop=True), feat.reset_index(drop=True),
+        return pd.concat([Xc.reset_index(drop=True), feat.drop(columns=["T"]).reset_index(drop=True),
                           pd.DataFrame({"T": T_all})], axis=1)
 
 def get_stage2_target(template, y, g_pred):

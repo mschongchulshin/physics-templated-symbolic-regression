@@ -17,7 +17,7 @@ Xa = df[[f'{e}(%)' for e in ELS]].values.astype(float)
 msk = np.zeros(len(df), bool)
 for v in DESIGN:
     msk |= np.all(np.isclose(Xa, v, atol=1e-6), axis=1)
-assert msk.sum() == 4
+assert msk.sum() == 0  # the four design compositions are in data/CoCrCuFeNi_verification_12.csv
 X = Xa[~msk] / 100.0
 print(f'compositions used: {len(X)}')
 

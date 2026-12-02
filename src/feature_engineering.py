@@ -136,7 +136,8 @@ features_full.to_csv(full_path, index=False)
 print(f"Saved full features to {full_path}")
 
 print("\n" + "=" * 60)
-print("Step 4: VIF-based feature selection (threshold = 10)")
+VIF_THRESHOLD = 50
+print(f"Step 4: VIF-based feature selection (threshold = {VIF_THRESHOLD})")
 print("=" * 60)
 
 features_sel = features_full.copy()
@@ -156,8 +157,8 @@ while True:
     max_feat = max(vifs, key=vifs.get)
     max_vif = vifs[max_feat]
 
-    if max_vif <= 10:
-        print(f"\nIteration {iteration}: All VIFs ≤ 10. Done.")
+    if max_vif <= VIF_THRESHOLD:
+        print(f"\nIteration {iteration}: All VIFs ≤ {VIF_THRESHOLD}. Done.")
         break
 
     print(f"Iteration {iteration}: Removing '{max_feat}' (VIF = {max_vif:.2f})")
@@ -195,7 +196,7 @@ with open(summary_path, "w") as f:
     for col in sorted(final_vifs, key=final_vifs.get):
         f.write(f"| {col} | {final_vifs[col]:.2f} |\n")
 
-    f.write("\n## Removed Features (VIF > 10)\n\n")
+    f.write(f"\n## Removed Features (VIF > {VIF_THRESHOLD})\n\n")
     f.write("| Feature | VIF at Removal | Removal Order |\n")
     f.write("|---------|---------------|---------------|\n")
     for idx, (feat, vif) in enumerate(removal_log, 1):
