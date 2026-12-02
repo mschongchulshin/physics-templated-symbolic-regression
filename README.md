@@ -1,8 +1,8 @@
 <p align="center">
   <img src="docs_banner.png" alt="Left, the PT-SR workflow: a genetic-programming search, the two-stage
   template competition, and the shared forward and inverse use of the elected
-  equation. Right, the selected equation for each of the twelve targets,
-  plotted over composition at 80, 300 and 1100 K." width="100%">
+  equation. Right, cross-source performance on eighteen
+  leave-one-dataset-out folds of published experimental data." width="100%">
 </p>
 
 # Physics-Templated Symbolic Regression for High-Entropy Alloys
