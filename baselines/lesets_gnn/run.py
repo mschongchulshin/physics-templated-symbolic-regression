@@ -352,7 +352,7 @@ def main():
         json.dump(results, f, indent=2)
 
     lines = []
-    lines.append("# LESets-inspired GNN (simplified) — HEA CoCrCuFeNi 696\n")
+    lines.append(f"# LESets-inspired GNN (simplified) — HEA CoCrCuFeNi ({len(data)} rows, {data['comp_id'].nunique()} comps)\n")
     lines.append(
         "Baseline implementation of Zhang et al. (arXiv:2408.16337) LESets-style "
         "GNN, *simplified* for composition-only data (no atomic structure):\n"

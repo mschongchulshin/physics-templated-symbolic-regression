@@ -352,7 +352,7 @@ lines = [
     f"{SIS_TOPK}) followed by SO (subset OLS up to D={D_MAX}).",
     "",
     f"**Library size:** {X_LIB_RAW.shape[1]} candidate features.",
-    f"**Data:** CoCrCuFeNi 696 (232 comps x 3 T), {N_PRIMARY} primary input features.",
+    f"**Data:** CoCrCuFeNi {len(data)} rows ({len(set(groups))} comps x {len(data) // len(set(groups))} T), {N_PRIMARY} primary input features.",
     f"**Protocol:** 5-fold composition-grouped CV, 1 seed (deterministic).",
     "",
     "## Per-target R2 (mean +/- std across 5 folds)",

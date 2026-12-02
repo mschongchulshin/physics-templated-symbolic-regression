@@ -301,7 +301,7 @@ for tkey, tcol in TARGETS.items():
 print(f"\nTotal elapsed: {(time.time() - overall_t0)/60.0:.1f} min")
 
 lines = [
-    "# Jain, Jain & Verma 2026 DNN baseline - HEA CoCrCuFeNi 696",
+    f"# Jain, Jain & Verma 2026 DNN baseline - HEA CoCrCuFeNi ({len(data)} rows, {data['comp_id'].nunique()} comps)",
     "",
     "Paper: \"Deep learning for high-entropy alloys: Phase prediction and "
     "feature interpretability through hyperparameter optimization\"  ",
